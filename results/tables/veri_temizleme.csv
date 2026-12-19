@@ -1,0 +1,8 @@
+adim,kalan_kayit,aciklama
+Ham veri,981982,
+Arı tür adı olan,981982,arı adı eksik kayıtlar çıkarıldı
+Bitki adı olan,981982,bitki adı eksik kayıtlar çıkarıldı
+Geçerli ad biçimi,981968,'Cins tür' biçimine uymayan adlar çıkarıldı
+Bitki tür düzeyinde,649649,yalnızca cins düzeyinde tanımlanmış bitkiler çıkarıldı
+Etkileşim tipi uygun,373958,"ana analiz: pollinates, visits, visitsflowersof"
+Benzersiz arı-bitki çifti (bağlantı),110014,263944 tekrarlı kayıt tek bağlantıya indirildi; ham kayıt sayıları ayrıca saklandı

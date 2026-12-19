@@ -1,0 +1,16 @@
+{
+  "n_rand": 1000,
+  "n_perm": 2000,
+  "core_types": [
+    "pollinates",
+    "visits",
+    "visitsflowersof"
+  ],
+  "broad_types": [
+    "hashost",
+    "interactswith",
+    "pollinates",
+    "visits",
+    "visitsflowersof"
+  ]
+}
