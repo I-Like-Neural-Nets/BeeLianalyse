@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (re-downloadable / regenerable, see data/README.md)
+data/raw/
+data/external/
+data/processed/*.parquet
+
+# Archives
+*.tar.gz
+*.tgz
+*.zip
+*.cab
