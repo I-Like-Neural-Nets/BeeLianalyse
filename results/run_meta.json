@@ -1,16 +1,55 @@
 {
   "n_rand": 1000,
   "n_perm": 2000,
-  "core_types": [
+  "deterministik_senaryo_tekrari": 100,
+  "ana_etkilesim_tipleri": [
     "pollinates",
     "visits",
     "visitsflowersof"
   ],
-  "broad_types": [
+  "genis_etkilesim_tipleri": [
     "hashost",
     "interactswith",
     "pollinates",
     "visits",
     "visitsflowersof"
-  ]
+  ],
+  "karsilastirma_tanimlari": {
+    "grp_ana": "gıda vs diğer (belirsizler hariç)",
+    "grp_genis": "baharat/içecek dahil gıda vs geri kalan her şey"
+  },
+  "varyantlar": {
+    "ana": {
+      "aciklama": "Ana analiz",
+      "ek_analiz": false
+    },
+    "apis_haric": {
+      "aciklama": "Bal arısı hariç (6.8)",
+      "ek_analiz": false
+    },
+    "genis_etkilesim": {
+      "aciklama": "interactswith/hashost dahil",
+      "ek_analiz": false
+    },
+    "genis_etkilesim_apis_haric": {
+      "aciklama": "interactswith/hashost dahil, bal arısı hariç",
+      "ek_analiz": false
+    },
+    "en_az_5_kayit": {
+      "aciklama": "En az 5 kaydı olan bitkiler",
+      "ek_analiz": false
+    },
+    "reji_chacko_haric": {
+      "aciklama": "En büyük literatür derlemesi hariç",
+      "ek_analiz": false
+    },
+    "kuzey_amerika": {
+      "aciklama": "Kuzey Amerika (koordinatlı kayıtlar; ek analiz)",
+      "ek_analiz": true
+    },
+    "avrupa": {
+      "aciklama": "Avrupa (koordinatlı kayıtlar; ek analiz)",
+      "ek_analiz": true
+    }
+  }
 }

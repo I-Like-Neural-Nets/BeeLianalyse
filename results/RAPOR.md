@@ -1,5 +1,9 @@
 # Gıda bitkilerinin arı etkileşim ağındaki bağlantı yedekliliği ve kırılganlığı: ilk analiz sonuçları
 
+> **Eski sürüm.** Bu rapor, gıda tanımı farklı olan (GRIN'de bulunmayan türler "diğer" sayılıyordu)
+> daha eski bir çalıştırmaya aittir; sayıları `results/tables/` altındaki güncel tablolarla
+> örtüşmez. Güncel sonuçlar için ana dizindeki `README.md`'nin "Sonuçlar" bölümüne bakın.
+
 Çalıştırma: `python -m beelianalyse.pipeline` (1000 rastgele kayıp senaryosu, 2000 permütasyon).
 Tüm sayılar `results/tables/` altındaki CSV dosyalarından gelir; grafikler `results/figures/` altında.
 

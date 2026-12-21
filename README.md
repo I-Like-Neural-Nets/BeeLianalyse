@@ -65,7 +65,9 @@ python -m beelianalyse.pipeline    # tüm analiz -> results/  (hızlı deneme: -
 | `tables/bitkiler_<varyant>.csv` | Bitki başına tüm ölçütler: bağlantı ve kayıt sayısı, bal arısı payı, gıda sınıfı, seyreltilmiş bağlantı, her senaryoda dayanıklılık ve korunan bağlantı oranı |
 | `figures/baglanti_<varyant>.png` | Sol: bağlantı sayısının birikimli dağılımı; sağ: kayıt sayısı – bağlantı sayısı ilişkisi (7.2) |
 | `figures/simulasyon_<varyant>.png` | 3×3 panel: sütunlar kayıp senaryoları, satırlar ölçütler; bantlar %95 aralık (7.3–7.5) |
-| `tables/h1_baglanti.csv`, `h2_kirilganlik.csv`, `h2_egriler.csv` | Kontrollü testler ve eğri değerleri (7.2–7.6). **Şu an depoda yok**, aşağıdaki nota bakın. |
+| `tables/h1_baglanti.csv` | H1: her varyant ve gıda tanımı için ham, seyreltilmiş, permütasyon, NB regresyon ve eşleştirilmiş çift sonuçları (7.2) |
+| `tables/h2_kirilganlik.csv` | H2: her varyant, senaryo ve ölçüt için ham testler, permütasyon ve bağlantı + kayıt kontrollü model (`ayni_baglanti_coef`) (7.3–7.6) |
+| `tables/h2_egriler.csv` | Simülasyon eğrileri: her çıkarma oranında grup ortalaması ve %95 aralık |
 
 Varyantlar: `ana`, `apis_haric` (bal arısı çıkarılmış), `genis_etkilesim` (`interactswith` ve
 `hashost` dahil), `genis_etkilesim_apis_haric`, `en_az_5_kayit` (en az 5 kaydı olan bitkiler),
@@ -74,14 +76,15 @@ Varyantlar: `ana`, `apis_haric` (bal arısı çıkarılmış), `genis_etkilesim`
 
 ## Sonuçlar
 
-> **Durum notu.** `results/` içindeki tablolar ve grafikler, 18 Aralık 2026'da yarıda kalmış bir
-> çalıştırmadan geliyor. 8 varyanttan yalnızca 5'i tamamlandı: `ana`, `apis_haric`,
-> `genis_etkilesim`, `genis_etkilesim_apis_haric`, `en_az_5_kayit`. Çalıştırma sonunda yazılan
-> kontrollü test tabloları (`h1_baglanti.csv`, `h2_kirilganlik.csv`, `h2_egriler.csv`) bu yüzden
-> üretilmedi. Aşağıdaki sayılar doğrudan `tables/bitkiler_<varyant>.csv` ve `veri_*.csv`
-> dosyalarından hesaplandı (Mann-Whitney testleri dahil). `results/RAPOR.md` ve `run_meta.json`
-> daha önceki bir çalıştırmaya ait; sayıları bu tablolarla örtüşmüyor. Tam ve tutarlı sonuçlar için
-> `python -m beelianalyse.pipeline` tüm varyantlarla yeniden çalıştırılmalı.
+> **Durum notu.** `results/` 21 Aralık 2026'da tam bir çalıştırmayla üretildi: 8 varyantın hepsi,
+> 1000 rastgele tekrar, 2000 permütasyon (`run_meta.json`). Ham veri `data-v1` GitHub sürümünden
+> alındı; md5 değerleri Zenodo kaydıyla aynı. Önceki yarım çalıştırmanın beş varyantının bitki
+> tabloları bu çalıştırmada bayt bayt aynı çıktı. `results/RAPOR.md` daha eski bir çalıştırmaya ait;
+> güncel sayılar bu README'de ve `results/tables/` altında.
+>
+> Permütasyon p değerleri en küçük 1/2001 ≈ 0,0005 olabilir; tabloda "<0,001" olarak verildi.
+> Çok sayıda test yapıldığından (8 varyant × 2 gıda tanımı × birden çok test) tek tek p < 0,05
+> sonuçları değil, varyantlar arasında tutarlı olan örüntüler yorumlanmalı.
 
 ### Veri ve ana ağ
 
@@ -126,9 +129,35 @@ beklenen arı türü sayısı. Bu yüzden "Ana" ve "En az 5 kayıt" satırların
   sağ panel). Her bitkiden eşit sayıda kayıt alındığında (seyreltme) fark 0,2–0,7 arı türüne iniyor.
 - **Eşit gözlem çabasında kalan fark küçük ve tutarsız.** Ana ağda anlamlı değil (p = 0,28). Geniş
   etkileşim tipleri dahil edildiğinde anlamlı.
-- **Sonuç:** H1 ham veride destekleniyor, ancak farkın çoğu örnekleme yoğunluğuyla açıklanıyor.
-  Familya ve kayıt kontrollü NB regresyon ve permütasyon testleri `h1_baglanti.csv` üretildiğinde
-  bu yargıyı kesinleştirecek.
+
+**Kontrollü testler** (`h1_baglanti.csv`, gıda vs diğer, belirsizler hariç):
+
+| Varyant | Permütasyon: düzeltilmiş fark (log bağlantı), p | NB oran oranı [%95 GA], p | NB + kaynak sayısı, p | Eşleştirilmiş çift: n, ort. fark, p |
+|---|---|---|---|---|
+| Ana | 0,050, p = 0,007 | 1,04 [0,97–1,11], p = 0,32 | 1,05, p = 0,24 | 379, +2,2, p = 0,001 |
+| Bal arısı hariç | 0,086, p < 0,001 | 1,06 [0,99–1,14], p = 0,10 | 1,08, p = 0,07 | 337, +4,1, p < 0,001 |
+| Geniş etkileşim | 0,098, p < 0,001 | 1,10 [1,04–1,17], p < 0,001 | 1,14, p < 0,001 | 418, +4,3, p < 0,001 |
+| Geniş etkileşim, bal arısı hariç | 0,126, p < 0,001 | 1,13 [1,07–1,20], p < 0,001 | 1,17, p < 0,001 | 377, +4,7, p < 0,001 |
+| En az 5 kayıt | 0,097, p < 0,001 | 1,05 [0,96–1,14], p = 0,28 | 1,06, p = 0,20 | 236, +3,6, p = 0,002 |
+| Reji Chacko hariç | 0,072, p < 0,001 | 1,11 [1,03–1,19], p = 0,007 | 1,04, p = 0,35 | 352, +2,6, p < 0,001 |
+| Kuzey Amerika (ek) | 0,026, p = 0,21 | 1,05 [0,96–1,15], p = 0,26 | 1,03, p = 0,56 | 216, +0,8, p = 0,41 |
+| Avrupa (ek) | 0,056, p = 0,04 | 1,12 [1,03–1,22], p = 0,006 | 1,09, p = 0,06 | 116, +2,2, p = 0,12 |
+
+- *Permütasyon:* gıda etiketleri aynı familya ve benzer kayıt sayısındaki bitkiler arasında
+  karıştırıldı; ham fark (ana ağda 0,40) bu karıştırmada beklenen farktan arındırıldı. 0,05'lik log
+  fark yaklaşık %5 daha fazla arı türü demek.
+- *NB regresyon:* bağlantı ~ gıda + log(kayıt), familyaya göre kümelenmiş standart hata. Oran
+  oranı 1,04 = aynı kayıt sayısında gıda bitkilerinin %4 daha fazla arı türü.
+- *Eşleştirme:* her gıda bitkisi, aynı familyadan ve kayıt sayısı en fazla 2 kat farklı bir diğer
+  bitkiyle eşleştirildi; fark ham arı türü sayısı.
+
+- **Sonuç:** H1 ham veride açıkça destekleniyor (medyan 6'ya 3), ancak farkın büyük kısmı gözlem
+  yoğunluğundan geliyor. Kayıt sayısı ve familya kontrol edildiğinde gıda bitkilerinde kalan
+  fazlalık küçük: yaklaşık %4–13. Bu fazlalık permütasyon ve eşleştirme testlerinde çoğu varyantta
+  anlamlı, NB regresyonda ise ana ağda anlamlı değil, geniş etkileşim tiplerinde anlamlı. Kuzey
+  Amerika'da hiçbir kontrollü testte anlamlı değil. Yani H1 için en savunulabilir yargı: **gıda
+  bitkileri biraz daha fazla arı türüyle bağlantılı olabilir, ama farkın çoğu daha sık
+  gözlenmelerinden kaynaklanıyor.**
 
 ### H2: Gıda bitkileri arı kaybına karşı daha mı dayanıklı?
 
@@ -153,20 +182,45 @@ oranıdır (0–1; yüksek = daha dayanıklı). Ana ağ için ortalamalar:
 | Önce uzman arılar | %98 / %98 | %94 / %95 |
 
 **Yorum:**
-- **Gıda bitkileri bağlantısız kalmaya daha geç ulaşıyor.** Bu, beş varyantın hepsinde ve üç
+- **Gıda bitkileri bağlantısız kalmaya daha geç ulaşıyor.** Bu, sekiz varyantın hepsinde ve üç
   senaryonun hepsinde geçerli (`figures/simulasyon_*.png`, üst satır).
 - **Bu avantaj büyük ölçüde bağlantı sayısının sonucu.** Rastgele kayıpta k arı ortağı olan bir
   bitkinin dayanıklılığı yaklaşık k/(k+1)'dir; korunan bağlantı oranı ise her bitki için 1 − (çıkarılan
   oran)'dır. Dolayısıyla rastgele senaryo esasen H1'in tekrarı.
-- **Asıl bilgi veren senaryo "önce genelciler".** Gıda bitkileri bu senaryoda bağlantılarının
-  *biraz daha büyük kısmını* erken kaybediyor (%25 kayıpta %13'e karşı %14), yani genelci arılara
-  daha fazla dayanıyorlar. Buna karşın daha çok ortakları olduğu için tamamen bağlantısız kalmaları
-  daha geç oluyor.
+- **"Önce genelciler" senaryosunda** gıda bitkileri ham ortalamada bağlantılarının biraz daha
+  büyük kısmını erken kaybediyor (%25 kayıpta %13'e karşı %14). Ancak bağlantı ve kayıt sayısı
+  kontrol edildiğinde bu fark tamamen kayboluyor (aşağıdaki tablo, korunan bağlantı katsayısı 0,000,
+  p = 1,0). Yani gıda bitkilerinin genelci arılara özellikle daha bağımlı olduğu söylenemez.
 - **Belirsiz grup** (çoğu az gözlenmiş, GRIN'de olmayan türler) rastgele ve uzman-önce senaryolarında
   en kırılgan grup. Genelci-önce senaryosunda ise bağlantılarını en iyi koruyan grup.
-- **Sonuç:** Gıda bitkilerinin dayanıklılık avantajı, bağlantı sayısından beklenenin ötesine geçiyor
-  mu sorusu açık kalıyor. Bunu bağlantı ve kayıt sayısı kontrollü model (`h2_kirilganlik.csv`,
-  `ayni_baglanti_coef`) yanıtlayacak; bu tablo henüz üretilmedi.
+
+**Bağlantı ve kayıt sayısı kontrollü model** (`h2_kirilganlik.csv`, `ayni_baglanti_coef`):
+ölçüt ~ gıda + log(bağlantı) + log(kayıt), familyaya göre kümelenmiş standart hata. Katsayı,
+aynı sayıda arı ortağı ve kaydı olan bir gıda bitkisinin diğer bitkiden farkıdır (0–1 ölçeğinde).
+"Önce genelciler" senaryosu:
+
+| Varyant | Dayanıklılık: katsayı, p | Korunan bağlantı (eğri altı alan): katsayı, p |
+|---|---|---|
+| Ana | +0,025, p = 0,07 | 0,000, p = 1,0 |
+| Bal arısı hariç | +0,040, p = 0,009 | +0,009, p = 0,28 |
+| Geniş etkileşim | +0,021, p = 0,16 | −0,001, p = 0,90 |
+| Geniş etkileşim, bal arısı hariç | +0,036, p = 0,03 | +0,008, p = 0,36 |
+| En az 5 kayıt | +0,066, p = 0,002 | +0,015, p = 0,08 |
+| Reji Chacko hariç | −0,004, p = 0,80 | −0,005, p = 0,56 |
+| Kuzey Amerika (ek) | −0,019, p = 0,20 | −0,005, p = 0,42 |
+| Avrupa (ek) | −0,032, p = 0,16 | −0,020, p = 0,04 |
+
+Rastgele ve "önce uzmanlar" senaryolarında, bölgesel olmayan altı varyantta kontrollü katsayıların
+hepsi ±0,015'in içinde ve "önce uzmanlar"da hiçbiri anlamlı değil. Bölgesel analizlerde de en büyük
+katsayı 0,02 (Avrupa, "önce uzmanlar", korunan bağlantı, p = 0,04). Rastgele senaryoda dayanıklılık zaten neredeyse tamamen bağlantı
+sayısıyla belirlendiği (≈ k/(k+1)) için bu senaryodaki kontrollü katsayı bilgi taşımıyor.
+
+- **Sonuç:** H2 bağlantı sayısının ötesinde **desteklenmiyor.** Gıda bitkileri arı kaybında
+  bağlantısız kalmaya daha geç ulaşıyor, ama bunun nedeni daha fazla arı ortağına sahip olmaları
+  (ve daha sık gözlenmeleri). Aynı sayıda ortağı olan bitkiler karşılaştırıldığında yalnızca "önce
+  genelciler" senaryosunda, bazı varyantlarda küçük bir dayanıklılık avantajı (+0,02–0,07) görülüyor.
+  Bu avantaj en büyük literatür derlemesi çıkarıldığında ve bölgesel analizlerde kayboluyor ya da
+  tersine dönüyor; bu yüzden sağlam bir bulgu sayılmamalı.
 
 ### Bal arısının (*Apis mellifera*) etkisi
 
@@ -190,13 +244,17 @@ oranıdır (0–1; yüksek = daha dayanıklı). Ana ağ için ortalamalar:
 - **Sınıflandırma GRIN'e bağlı.** GRIN'de bulunmayan yerel gıda bitkileri "belirsiz" grubuna
   düşmüş olabilir.
 
-### Sonraki adım
+- **Çoklu test.** Çok sayıda karşılaştırma yapıldı; tek bir p < 0,05 sonucu şans eseri çıkmış
+  olabilir. Yorumlar varyantlar arasında tutarlı örüntülere dayandırıldı.
 
-Pipeline'ı tüm varyantlarla yeniden çalıştırmak:
+### Yeniden üretme
+
+Ham veri Zenodo'ya erişilemiyorsa `data-v1` GitHub sürümünden indirilebilir (`.gz` dosyaları,
+`SHA256SUMS` ile). `data/processed/plant_food_class.csv` depoda olduğu için GRIN indirmesi
+gerekmez. Ardından:
 
 ```bash
-python -m beelianalyse.pipeline
+python -m beelianalyse.data      # md5 doğrulaması
+python -m beelianalyse.load
+python -m beelianalyse.pipeline  # 2 çekirdekte ~3 dakika
 ```
-
-Bu, eksik üç varyantı (`reji_chacko_haric`, `kuzey_amerika`, `avrupa`) ve kontrollü test
-tablolarını üretir. Ardından `results/RAPOR.md` yeni tablolara göre güncellenmeli.
