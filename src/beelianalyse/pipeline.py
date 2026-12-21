@@ -259,9 +259,10 @@ def main(argv=None):
         h2s.append(h2)
         cvs.append(cv)
         meta_variants[spec.name] = {"aciklama": desc, "ek_analiz": exploratory}
-    pd.concat(h1s).to_csv(tables / "h1_baglanti.csv", index=False)
-    pd.concat(h2s).to_csv(tables / "h2_kirilganlik.csv", index=False)
-    pd.concat(cvs).to_csv(tables / "h2_egriler.csv", index=False)
+        # Her varyanttan sonra yaz: çalıştırma yarıda kalırsa biten varyantlar kaybolmasın
+        pd.concat(h1s).to_csv(tables / "h1_baglanti.csv", index=False)
+        pd.concat(h2s).to_csv(tables / "h2_kirilganlik.csv", index=False)
+        pd.concat(cvs).to_csv(tables / "h2_egriler.csv", index=False)
     meta = {"n_rand": a.n_rand, "n_perm": a.n_perm, "deterministik_senaryo_tekrari": 100,
             "ana_etkilesim_tipleri": sorted(CORE_TYPES),
             "genis_etkilesim_tipleri": sorted(BROAD_TYPES),
