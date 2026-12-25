@@ -5,8 +5,14 @@
 ```bash
 python -m beelianalyse.data.download  # ham veriyi indir, md5 doğrula
 python -m beelianalyse.data.load      # CSV -> parquet
-python -m beelianalyse.pipeline       # tüm analiz -> results/ (2 çekirdekte ~3 dakika)
+python -m beelianalyse.pipeline       # tüm analiz -> results/ (4 çekirdekte ~1,5 dakika)
+
+# duyarlılık analizleri; ana komuttan sonra çalıştırılır
+python -m beelianalyse.pipeline.label_sensitivity
+python -m beelianalyse.pipeline.duplicate_sensitivity
 ```
+
+Varyantlar ayrı süreçlerde çalışır; bellek yetmezse `--workers 1` verin.
 
 Zenodo'ya erişilemiyorsa ham veri `data-v1` GitHub sürümünden alınabilir (`.gz` dosyaları,
 `SHA256SUMS` ile). Dosyalar açılıp `data/raw/` altına konur.

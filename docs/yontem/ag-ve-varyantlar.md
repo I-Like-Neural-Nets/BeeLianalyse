@@ -17,6 +17,8 @@ Tanımlar `pipeline/variants.py` içindedir.
 | `reji_chacko_dahil` | Reji Chacko ve ark. 2024 (trophiCH) derlemesi eklenmiş |
 | `kuzey_amerika`, `avrupa` | Bölgesel ek analizler, yalnızca koordinatlı kayıtlar |
 
+Bütün varyantlarda kesin kopya kayıtlar çıkarılmıştır.
+
 `reji_chacko_dahil` dışındaki hiçbir varyant trophiCH derlemesini içermez. Gerekçe:
 [Veri ve ana ağ](../raporlar/01-veri-ve-ana-ag.md).
 

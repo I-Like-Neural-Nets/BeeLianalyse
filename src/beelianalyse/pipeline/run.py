@@ -116,7 +116,7 @@ def main(argv=None):
     # 7.1 Veri setinin genel özellikleri
     overview.cleaning_steps(d, food, drop_databases=MAIN_DROP).to_csv(
         tables / "veri_temizleme.csv", index=False)
-    overview.genus_filling(records(d, food, NetworkSpec())).to_csv(
+    overview.genus_filling(records(d, food, NetworkSpec(drop_copies=False))).to_csv(
         tables / "kaynak_cins_dolulugu.csv", index=False)
     overview.interaction_types(d).to_csv(tables / "etkilesim_tipleri.csv", index=False)
     overview.invalid_names(d).to_csv(tables / "gecersiz_isimler.csv", index=False)
@@ -140,6 +140,7 @@ def main(argv=None):
             "ana_etkilesim_tipleri": sorted(CORE_TYPES),
             "genis_etkilesim_tipleri": sorted(BROAD_TYPES),
             "ana_agdan_cikarilan_kaynaklar": list(MAIN_DROP),
+            "kesin_kopyalar_cikarildi": True,
             "karsilastirma_tanimlari": FOOD_DEFS, "varyantlar": meta_variants}
     (out / "run_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     print("Bitti:", out)

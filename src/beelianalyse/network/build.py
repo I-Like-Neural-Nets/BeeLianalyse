@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
+from beelianalyse.data import duplicates
 from beelianalyse.data.load import BINOMIAL
 from beelianalyse.network.spec import APIS, NetworkSpec
 
@@ -26,6 +27,8 @@ def records(d: pd.DataFrame, food: pd.DataFrame, spec: NetworkSpec) -> pd.DataFr
     sub = d.loc[m, ["plant_species", "bee_species", "database"]]
     name_map = food.drop_duplicates("plant_species").set_index("plant_species")["accepted_key"]
     sub = sub.assign(plant=sub["plant_species"].map(name_map)).dropna(subset=["plant"])
+    if spec.drop_copies:
+        sub = sub[~duplicates.definite_copies(duplicates.with_source(sub, d))]
     if spec.min_records > 1:
         keep = sub.groupby("plant")["plant"].transform("size") >= spec.min_records
         sub = sub[keep]

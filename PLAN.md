@@ -7,11 +7,8 @@ Yapılacak işler, önem sırasıyla. Biten iş buradan silinir ve [`DEVLOG.md`]
 - [ ] **Denetim tablolarını onayla.** `data/audit/gida_denetimi.csv` ve `gida_urun_turu.csv`
       taslaktır; bir proje üyesi `onay` sütununu doldurmalı.
 - [ ] **Ana gıda tanımına karar ver.** Kullanım kaydı olmayan 2.800 bitki "diğer" grubunda mı kalsın,
-      "belirsiz" mi sayılsın? Taşınırsa H1'in kontrollü farkı anlamlılığını yitiriyor
+      "belirsiz" mi sayılsın? Taşınırsa H1'in regresyondaki farkı anlamlılığını yitiriyor
       ([rapor](docs/raporlar/06-gida-tanimi.md)).
-- [ ] **Kesin kopyaları ana analizden çıkar.** 34.418 kayıt (%13). Önce UMMZ kaynağına bak, sonra 8
-      varyantı yeniden çalıştır; tablolar, raporlar ve proje raporundaki sayılar değişir
-      ([rapor](docs/raporlar/07-tekrarli-kayitlar.md)).
 - [ ] **Redhead ve ark. 2018 kaynağına karar ver.** Bağlantıları cinsten türlere genişletilmiş
       görünüyor. Yöntemini oku; gerekirse ana ağdan çıkar.
 
@@ -19,7 +16,7 @@ Yapılacak işler, önem sırasıyla. Biten iş buradan silinir ve [`DEVLOG.md`]
 
 - [ ] Tozlayıcıya bağımlı gıda bitkilerini ayrı incele (Klein ve ark. 2007 bağımlılık sınıfları).
 - [ ] Familya yerine filogenetik ağaçla akrabalık kontrolü yap (ör. V.PhyloMaker).
-- [ ] Bölgesel farkları incele: Kuzey Amerika'da H1 farkı neden görünmüyor?
+- [ ] Bölgesel farkları incele: Kuzey Amerika ve Avrupa'da H1 farkı neden görünmüyor?
 - [ ] Çoklu test düzeltmesi ekle ya da ana testi önceden tek bir test olarak belirle.
 
 ## Kod

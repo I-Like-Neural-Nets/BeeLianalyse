@@ -4,14 +4,21 @@ Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
 
 ## 25 Aralık 2026
 
+### Kopya kayıtlar ana analizden çıkarıldı
+- Kesin kopyalar artık ağ kurulurken bütün varyantlardan çıkarılıyor; 8 varyant ve duyarlılık
+  analizleri yeniden çalıştırıldı. Ana ağda 264.649 yerine 230.231 kayıt var, bağlantılar aynı.
+- Varyantlar ayrı süreçlerde çalışıyor (`--workers`). Kopyalar bırakıldığında yeni kod eski sonuç
+  tablolarını bayt bayt üretti.
+- **Etkisi:** H1 oranı 1,11'den 1,09'a indi. Ana ağda seyreltme anlamlılığını yitirdi, eşleştirme sınırda
+  kaldı; Avrupa'da kontrollü testlerin hiçbiri anlamlı değil. H2 yine desteklenmiyor.
+
 ### Tekrarlı kayıtlar incelendi
 - Ana ağdaki kayıtların %13'ü (34.418) kesin kopya çıktı: yedi kaynak hem GitHub deposundan hem
   çatalından okunmuş, iNaturalist gözlemlerinin bir kısmı iki kez yazılmış, bazı araştırmalar iki
   derlemeye girmiş.
 - `data/duplicates.py` ve `duplicate_sensitivity` eklendi. Duyarlılık analizlerinin ortak kodu
   `repeat_tests.py` dosyasına taşındı; gıda tanımı sonuçları bayt bayt aynı.
-- **Etkisi:** H1 oranı 1,11'den 1,09'a iniyor, seyreltme anlamlılığını yitiriyor. H2 değişmiyor. Ana
-  analiz henüz değiştirilmedi.
+- **Etkisi:** H1 oranı 1,11'den 1,09'a iniyor, seyreltme anlamlılığını yitiriyor. H2 değişmiyor.
 
 ### Gıda sınıflandırması denetlendi
 - 100 bitkilik rastgele örneklem ve bilinen yanlışlar `data/audit/` altına yazıldı; 401 gıda bitkisi

@@ -1,6 +1,6 @@
 senaryo,aciklama,kayit,baglanti,belirsiz,diger,gida
-ana,Bütün kayıtlar,264649,51937,37785,198999,27865
+tum_kayitlar,Bütün kayıtlar,264649,51937,37785,198999,27865
 arsiv,Arşiv kopyaları çıkarılmış,240940,51937,33491,182184,25265
 gozlem,Arşiv ve gözlem kopyaları çıkarılmış,233605,51937,32869,175951,24785
-kesin,Bütün kesin kopyalar çıkarılmış,230231,51937,32255,173388,24588
+kesin,Bütün kesin kopyalar çıkarılmış (ana analiz),230231,51937,32255,173388,24588
 ozdes_satir,Özdeş satırlar da çıkarılmış (üst sınır),211767,51937,29082,159194,23491

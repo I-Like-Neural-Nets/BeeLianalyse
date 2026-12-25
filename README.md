@@ -5,7 +5,7 @@ bitkilerden farklı mı? Proje iki hipotezi sınar.
 
 | Hipotez | Sonuç |
 |---|---|
-| **H1:** Gıda bitkileri daha çok arı türüyle bağlantılı | **Zayıf destek.** Medyan 5'e 3; farkın çoğu daha sık gözlenmelerinden geliyor. Aynı kayıt sayısında yaklaşık %11 fazlalık kalıyor, veri kaynağı sayısı da kontrol edilince ya da GRIN'de kullanım kaydı olmayan bitkiler çıkarılınca bu fark anlamlı değil. |
+| **H1:** Gıda bitkileri daha çok arı türüyle bağlantılı | **Zayıf destek.** Medyan 5'e 3; farkın çoğu daha sık gözlenmelerinden geliyor. Aynı kayıt sayısında yaklaşık %9 fazlalık kalıyor, veri kaynağı sayısı da kontrol edilince ya da GRIN'de kullanım kaydı olmayan bitkiler çıkarılınca bu fark anlamlı değil. |
 | **H2:** Gıda bitkileri arı kaybına daha dayanıklı | **Desteklenmiyor.** Aynı sayıda arı ortağı olan bitkiler arasında anlamlı fark yok. |
 
 Ayrıntılar: [`docs/`](docs/README.md) · Yapılacaklar: [`PLAN.md`](PLAN.md) · Geçmiş:

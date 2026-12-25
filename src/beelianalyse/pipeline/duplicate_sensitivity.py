@@ -1,4 +1,6 @@
-"""Ana ağda tekrarlı kayıtlar çıkarılınca H1 ve H2 değişiyor mu?
+"""Ana ağda tekrarlı kayıtları çıkarmak H1 ve H2'yi ne kadar değiştiriyor?
+
+Ana analiz "kesin" senaryosudur: kesin kopyalar çıkarılmış, özdeş satırlar bırakılmıştır.
 
 Tekrarlar yalnızca kayıt sayısını etkiler; bağlantılar, dolayısıyla simülasyonlar aynı kalır.
 Bu yüzden dayanıklılık sütunları pipeline'ın yazdığı bitkiler_ana.csv dosyasından alınır.
@@ -9,6 +11,7 @@ Bu yüzden dayanıklılık sütunları pipeline'ın yazdığı bitkiler_ana.csv 
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
@@ -31,10 +34,10 @@ def scenarios(rec: pd.DataFrame) -> dict[str, tuple[str, pd.DataFrame]]:
     study = obs[~dup.study_copies(obs)]
     strict = study[~dup.identical_rows(study)]
     return {
-        "ana": ("Bütün kayıtlar", rec),
+        "tum_kayitlar": ("Bütün kayıtlar", rec),
         "arsiv": ("Arşiv kopyaları çıkarılmış", archive),
         "gozlem": ("Arşiv ve gözlem kopyaları çıkarılmış", obs),
-        "kesin": ("Bütün kesin kopyalar çıkarılmış", study),
+        "kesin": ("Bütün kesin kopyalar çıkarılmış (ana analiz)", study),
         "ozdes_satir": ("Özdeş satırlar da çıkarılmış (üst sınır)", strict),
     }
 
@@ -45,7 +48,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=RESULTS_DIR)
     a = ap.parse_args()
     d, food = load_interactions(), build_food_class()
-    labels, spec = food_labels(food), VARIANTS[0][0]
+    labels, spec = food_labels(food), replace(VARIANTS[0][0], drop_copies=False)
     main_table = pd.read_csv(RESULTS_DIR / "tables" / "bitkiler_ana.csv").set_index("plant")
     robust = main_table.filter(regex="^(robust|retained)")
 

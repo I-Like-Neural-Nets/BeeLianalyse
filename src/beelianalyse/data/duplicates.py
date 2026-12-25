@@ -106,6 +106,14 @@ def study_copies(rec: pd.DataFrame, groups=SAME_STUDY) -> pd.Series:
     return drop
 
 
+def definite_copies(rec: pd.DataFrame) -> pd.Series:
+    """Arşiv, gözlem ve çalışma kopyaları; ana ağa girmeyen kayıtlar."""
+    left = rec
+    for rule in (archive_copies, observation_copies, study_copies):
+        left = left[~rule(left)]
+    return pd.Series(~rec.index.isin(left.index), index=rec.index)
+
+
 def identical_rows(rec: pd.DataFrame) -> pd.Series:
     """Gözlem numarası olmayan ve bütün bilgileri aynı olan satırlar (ilki hariç)."""
     key = ["database", "plant", "bee_species", *SOURCE_COLUMNS]

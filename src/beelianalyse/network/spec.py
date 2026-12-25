@@ -23,4 +23,5 @@ class NetworkSpec:
     region: str | None = None
     drop_bees: tuple[str, ...] = ()
     drop_databases: tuple[str, ...] = ()
-    min_records: int = 1  # bitki başına en az kayıt
+    min_records: int = 1  # bitki başına en az kayıt (kopyalar çıkarıldıktan sonra)
+    drop_copies: bool = True  # kesin kopya kayıtları çıkar (data/duplicates.py)

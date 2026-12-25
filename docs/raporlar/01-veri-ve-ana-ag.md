@@ -1,8 +1,8 @@
 # Veri ve ana ağ
 
 > **Durum notu.** `results/` 25 Aralık 2026'da tam bir çalıştırmayla üretildi: 8 varyantın hepsi,
-> 1000 rastgele tekrar, 2000 permütasyon (`run_meta.json`). Bu çalıştırmada **ana ağ değişti:**
-> Reji Chacko ve ark. 2024 derlemesi ana analizden çıkarıldı. Önceki ana ağ `reji_chacko_dahil`
+> 1000 rastgele tekrar, 2000 permütasyon (`run_meta.json`). O gün **ana analiz iki kez değişti:**
+> önce Reji Chacko ve ark. 2024 derlemesi, sonra [kopya kayıtlar](07-tekrarli-kayitlar.md) çıkarıldı. Önceki ana ağ `reji_chacko_dahil`
 > varyantı olarak duruyor. [İlk analiz raporu](arsiv/ilk-analiz.md) daha eski bir çalıştırmaya ait;
 > güncel sayılar bu klasördeki numaralı raporlarda ve `results/tables/` altında.
 >
@@ -17,6 +17,7 @@
 | Bitki tür düzeyinde tanımlı | 649.649 |
 | Ana analizdeki etkileşim tipleri (`visitsflowersof`, `pollinates`, `visits`) | 373.958 |
 | Reji Chacko ve ark. 2024 çıkarıldıktan sonra | 264.649 |
+| Kopya kayıtlar çıkarıldıktan sonra | 230.231 |
 
 Bu kayıtlar **51.937 benzersiz arı–bitki bağlantısına** indirgenir. Ana ağda **3.538 arı türü** ve
 **7.757 bitki türü** var (eşanlamlılar birleştirilmiş):

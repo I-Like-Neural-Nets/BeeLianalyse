@@ -21,6 +21,9 @@ def toy_interactions():
     d = pd.DataFrame(rows, columns=["bee_species", "plant_species", "database"])
     d["plant_level"] = "species_level"
     d["interactionTypeName"] = "pollinates"
+    for c in ("x", "y", "referenceCitation", "referenceDoi", "sourceCatalogNumber",
+              "sourceArchiveURI"):
+        d[c] = None
     food = pd.DataFrame({"plant_species": d["plant_species"].unique()})
     food["accepted_key"] = food["plant_species"].str.lower()
     return d, food

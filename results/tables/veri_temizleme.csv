@@ -6,4 +6,5 @@ Geçerli ad biçimi,981968,'Cins tür' biçimine uymayan adlar çıkarıldı
 Bitki tür düzeyinde,649649,yalnızca cins düzeyinde tanımlanmış bitkiler çıkarıldı
 Etkileşim tipi uygun,373958,"ana analiz: pollinates, visits, visitsflowersof"
 Kaynak uygun,264649,çıkarılan kaynak: Reji Chacko et al. 2024
-Benzersiz arı-bitki çifti (bağlantı),52034,212615 tekrarlı kayıt tek bağlantıya indirildi; ham kayıt sayıları ayrıca saklandı
+Kopya olmayan,230231,aynı gözlemin yinelenen kayıtları çıkarıldı
+Benzersiz arı-bitki çifti (bağlantı),52026,178205 tekrarlı kayıt tek bağlantıya indirildi; ham kayıt sayıları ayrıca saklandı

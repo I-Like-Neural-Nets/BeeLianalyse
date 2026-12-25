@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from beelianalyse.data import duplicates
 from beelianalyse.data.load import BINOMIAL, CORE_TYPES
 
 
@@ -38,6 +39,11 @@ def cleaning_steps(d: pd.DataFrame, food: pd.DataFrame, types=CORE_TYPES,
     if drop_databases:
         m &= ~d["database"].isin(drop_databases)
         add("Kaynak uygun", m, "çıkarılan kaynak: " + "; ".join(drop_databases))
+    names = food.drop_duplicates("plant_species").set_index("plant_species")["accepted_key"]
+    sub = d.loc[m].assign(plant=d.loc[m, "plant_species"].map(names))
+    copies = duplicates.definite_copies(sub)
+    m[copies.index[copies]] = False
+    add("Kopya olmayan", m, "aynı gözlemin yinelenen kayıtları çıkarıldı")
     sub = d.loc[m]
     pairs = sub.groupby(["plant_species", "bee_species"], observed=True).ngroups
     rows.append({"adim": "Benzersiz arı-bitki çifti (bağlantı)", "kalan_kayit": pairs,

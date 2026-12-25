@@ -4,7 +4,8 @@ Kayıt sayısı, gözlem yoğunluğunun ölçüsü olarak H1 ve H2'nin kontroll�
 gözlemin birden çok kez sayılması bu testleri etkileyebilir. Burada ana ağdaki kopyalar bulundu ve
 çıkarıldığında sonucun değişip değişmediğine bakıldı.
 
-> Ana analiz henüz değiştirilmedi. Öteki raporlardaki sayılar bütün kayıtlarla hesaplanmıştır.
+> **Kesin kopyalar ana analizden ve bütün varyantlardan çıkarıldı.** Öteki raporlardaki sayılar kopyasız
+> veriyle hesaplanmıştır.
 
 ## Bulunan tekrarlar
 
@@ -29,7 +30,7 @@ gözlemin birden çok kez sayılması bu testleri etkileyebilir. Burada ana ağd
 Adımlar üst üste uygulandı ([`duyarlilik_tekrar_h1.csv`](../../results/tables/duyarlilik_tekrar_h1.csv),
 [`duyarlilik_tekrar_h2.csv`](../../results/tables/duyarlilik_tekrar_h2.csv)).
 
-| H1 testi | Bütün kayıtlar | Kesin kopyalar çıkınca | Özdeş satırlar da çıkınca |
+| H1 testi | Bütün kayıtlar | Kesin kopyalar çıkınca (ana analiz) | Özdeş satırlar da çıkınca |
 |---|---|---|---|
 | Kayıt sayısı | 264.649 | 230.231 | 211.767 |
 | Permütasyon farkı, p | 0,072, p < 0,001 | 0,065, p < 0,001 | 0,047, p = 0,020 |
@@ -46,15 +47,18 @@ arasında, p en az 0,80.
 - **H1 zayıflıyor ama yön değişmiyor.** Kesin kopyalar çıkınca kayıt sayısı eşitken kalan fark
   %11'den %9'a iniyor. Seyreltme anlamlılığını yitiriyor, eşleştirme sınırda kalıyor.
 - **"Zayıf destek" yargısı korunabilir,** ancak "üç kontrollü testte de anlamlı" ifadesi kopyasız
-  veride geçerli değil.
+  veride geçerli değil; ilgili raporlar düzeltildi.
 - **H2 desteklenmiyor;** bu sonuç kopyalardan bağımsız.
-- Kesin kopyalar veri hatasıdır; ana analizden çıkarılmaları önerilir.
+- **Avrupa'da kontrollü H1 farkı kayboldu** (oran 1,12'den 1,06'ya, p = 0,22). 75.057 Avrupa
+  kaydının 39.381'i iki kez okunan EuPPollNet'tendi; kopyalar çıkınca 19.704'ü kaldı.
 
 ## Yöntem
 
 Kurallar `data/duplicates.py` içindedir. Bir çift birden çok kopyada geçiyorsa en çok kaydı olan
 kopyanınki kalır. Çalışma kopyaları, kaynakların arı–bitki çiftlerindeki örtüşmeyle bulundu ve kaynak
-adlarıyla doğrulandı; listede olmayan başka kopyalar kalmış olabilir. Geniş etkileşim ağına giren UMMZ
-kaynağında da iki kez okunmuş bir arşiv olabilir; henüz incelenmedi.
+adlarıyla doğrulandı; listede olmayan başka kopyalar kalmış olabilir.
+
+Geniş etkileşim ağlarında ayrıca DBCN müze kayıtlarının 28.298'i ve UMMZ kayıtlarının 1.224'ü iki ya
+da üç kez yazılmış. Gözlem numaraları aynı olduğu için bunları da gözlem kopyası kuralı çıkarıyor.
 
 Yeniden üretmek için (ham veri gerekir): `python -m beelianalyse.pipeline.duplicate_sensitivity`

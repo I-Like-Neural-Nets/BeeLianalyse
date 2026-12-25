@@ -29,8 +29,8 @@ oranıdır (0–1; yüksek = daha dayanıklı). Ana ağ için ortalamalar:
   oran)'dır. Dolayısıyla rastgele senaryo esasen H1'in tekrarı.
 - **"Önce genelciler" senaryosunda** gıda bitkileri ham ortalamada bağlantılarının biraz daha
   büyük kısmını erken kaybediyor (%25 kayıpta %13'e karşı %15). Ancak bağlantı ve kayıt sayısı
-  kontrol edildiğinde fark anlamsız (aşağıdaki tablo, korunan bağlantı katsayısı −0,005,
-  p = 0,56). Yani gıda bitkilerinin genelci arılara özellikle daha bağımlı olduğu söylenemez.
+  kontrol edildiğinde fark anlamsız (aşağıdaki tablo, korunan bağlantı katsayısı −0,004,
+  p = 0,61). Yani gıda bitkilerinin genelci arılara özellikle daha bağımlı olduğu söylenemez.
 - **Belirsiz grup** (çoğu az gözlenmiş, GRIN'de olmayan türler) rastgele ve uzman-önce senaryolarında
   en kırılgan grup. Genelci-önce senaryosunda ise bağlantılarını en iyi koruyan grup.
 
@@ -41,14 +41,14 @@ aynı sayıda arı ortağı ve kaydı olan bir gıda bitkisinin diğer bitkiden 
 
 | Varyant | Dayanıklılık: katsayı, p | Korunan bağlantı (eğri altı alan): katsayı, p |
 |---|---|---|
-| Ana | −0,004, p = 0,80 | −0,005, p = 0,56 |
-| Bal arısı hariç | +0,005, p = 0,78 | +0,003, p = 0,80 |
-| Geniş etkileşim | +0,002, p = 0,92 | −0,004, p = 0,64 |
-| Geniş etkileşim, bal arısı hariç | +0,014, p = 0,50 | +0,005, p = 0,63 |
-| En az 5 kayıt | +0,011, p = 0,69 | +0,002, p = 0,85 |
-| Reji Chacko dahil | +0,025, p = 0,07 | 0,000, p = 1,0 |
-| Kuzey Amerika (ek) | −0,019, p = 0,20 | −0,005, p = 0,42 |
-| Avrupa (ek) | −0,032, p = 0,16 | −0,020, p = 0,04 |
+| Ana | −0,003, p = 0,85 | −0,004, p = 0,61 |
+| Bal arısı hariç | +0,007, p = 0,74 | +0,003, p = 0,75 |
+| Geniş etkileşim | +0,002, p = 0,91 | −0,004, p = 0,66 |
+| Geniş etkileşim, bal arısı hariç | +0,014, p = 0,49 | +0,006, p = 0,60 |
+| En az 5 kayıt | +0,009, p = 0,75 | +0,002, p = 0,87 |
+| Reji Chacko dahil | +0,025, p = 0,07 | 0,000, p = 0,98 |
+| Kuzey Amerika (ek) | −0,019, p = 0,19 | −0,006, p = 0,40 |
+| Avrupa (ek) | −0,029, p = 0,23 | −0,018, p = 0,07 |
 
 Rastgele ve "önce uzmanlar" senaryolarında, bölgesel olmayan altı varyantta kontrollü katsayıların
 hepsi ±0,015'in içinde ve "önce uzmanlar"da hiçbiri anlamlı değil. Rastgele senaryoda dayanıklılık

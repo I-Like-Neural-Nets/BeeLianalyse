@@ -35,26 +35,26 @@ değişti.
 
 | Tanım | Gıda / diğer | Permütasyon farkı, p | NB oranı [%95 GA], p | + kaynak sayısı, p |
 |---|---|---|---|---|
-| Ana tanım | 401 / 5.364 | 0,072, p < 0,001 | 1,11 [1,03–1,19], p = 0,007 | 1,04, p = 0,35 |
-| Yanlışlar düzeltilmiş | 405 / 5.359 | 0,078, p < 0,001 | 1,10 [1,02–1,19], p = 0,012 | 1,03, p = 0,42 |
-| Kullanım kaydı olmayanlar dışarıda | 401 / 2.564 | 0,035, p = 0,054 | 1,07 [0,99–1,16], p = 0,095 | 1,02, p = 0,62 |
-| Yalnız sebze olanlar dışarıda | 302 / 5.364 | 0,070, p = 0,002 | 1,11 [1,02–1,21], p = 0,021 | 1,04, p = 0,33 |
-| Yetiştirilen ürünler | 166 / 5.364 | 0,107, p = 0,001 | 1,15 [1,03–1,29], p = 0,016 | 1,07, p = 0,23 |
-| Yetiştirilen ürünler, kayıtsızlar dışarıda | 166 / 2.564 | 0,060, p = 0,034 | 1,11 [0,99–1,26], p = 0,083 | 1,05, p = 0,37 |
-| Yabani ve az kullanılanlar | 235 / 5.364 | 0,048, p = 0,054 | 1,07 [1,00–1,15], p = 0,048 | 1,01, p = 0,74 |
+| Ana tanım | 401 / 5.364 | 0,065, p < 0,001 | 1,09 [1,01–1,18], p = 0,02 | 1,01, p = 0,77 |
+| Yanlışlar düzeltilmiş | 405 / 5.359 | 0,069, p < 0,001 | 1,09 [1,01–1,17], p = 0,04 | 1,00, p = 0,92 |
+| Kullanım kaydı olmayanlar dışarıda | 401 / 2.564 | 0,039, p = 0,03 | 1,07 [0,98–1,16], p = 0,12 | 1,01, p = 0,84 |
+| Yalnız sebze olanlar dışarıda | 302 / 5.364 | 0,049, p = 0,02 | 1,08 [0,99–1,19], p = 0,10 | 1,01, p = 0,86 |
+| Yetiştirilen ürünler | 166 / 5.364 | 0,072, p = 0,02 | 1,11 [0,99–1,25], p = 0,07 | 1,02, p = 0,73 |
+| Yetiştirilen ürünler, kayıtsızlar dışarıda | 166 / 2.564 | 0,043, p = 0,10 | 1,09 [0,96–1,24], p = 0,19 | 1,02, p = 0,75 |
+| Yabani ve az kullanılanlar | 235 / 5.364 | 0,050, p = 0,04 | 1,08 [1,01–1,15], p = 0,03 | 1,01, p = 0,85 |
 
 **H2** ([`duyarlilik_gida_h2.csv`](../../results/tables/duyarlilik_gida_h2.csv)): bağlantı ve kayıt
 sayısı kontrol edildiğinde hiçbir tanımda gıda bitkileri lehine kayda değer bir dayanıklılık farkı yok. "Önce
-genelci arılar" senaryosunda katsayılar −0,015 ile +0,026 arasında, en küçük p değeri 0,19. Rastgele
+genelci arılar" senaryosunda katsayılar −0,015 ile +0,029 arasında, en küçük p değeri 0,15. Rastgele
 senaryoda bazı katsayılar anlamlı, ama yok denecek kadar küçük ve yönleri tutarsız: dayanıklılıkta
 yaklaşık −0,008, korunan bağlantıda +0,001.
 
 ## Yargı
 
 - **H2 sağlam:** hiçbir etiket tanımı onu desteklemiyor.
-- **H1 etikete duyarlı:** kullanım kaydı olmayan bitkiler dışarıda bırakılınca kontrollü fark
-  %11'den %7'ye iniyor ve anlamlılık sınırında kalıyor. H1 için "zayıf destek" ifadesi korunmalı.
-- **Fark ürünlerde daha büyük** (%15), yabani gıda bitkilerinde daha küçük (%7). İki güven aralığı
-  örtüştüğü için bu ayrım bir bulgu değil, sınanacak bir fikir.
+- **H1 etikete duyarlı:** regresyondaki fark, yedi tanımın dördünde anlamlılığını yitiriyor (kullanım
+  kaydı olmayanlar çıkınca %7, p = 0,12). H1 için "zayıf destek" ifadesi korunmalı.
+- **Yetiştirilen ürünlerde fark biraz daha büyük** (%11), yabani gıda bitkilerinde %8; ürünlerdeki fark
+  az sayıda bitki yüzünden anlamlı değil. Güven aralıkları örtüştüğü için bu bir bulgu değil.
 
 Yeniden üretmek için: `python -m beelianalyse.pipeline.label_sensitivity`
