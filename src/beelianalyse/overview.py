@@ -5,6 +5,7 @@
 - veri_ozeti.csv       : ana ağdaki arı/bitki/kayıt/bağlantı sayıları ve grup büyüklükleri
 - etkilesim_tipleri.csv: etkileşim tiplerine göre kayıt sayıları ve ana analize girip girmediği
 - gecersiz_isimler.csv : biçimi geçersiz bilimsel adlar
+- kaynak_cins_dolulugu.csv: kaynak başına, arıların bir cinsin tüm türlerine bağlanma sıklığı
 """
 
 from __future__ import annotations
@@ -14,7 +15,8 @@ import pandas as pd
 from beelianalyse.load import BINOMIAL, CORE_TYPES
 
 
-def cleaning_steps(d: pd.DataFrame, food: pd.DataFrame, types=CORE_TYPES) -> pd.DataFrame:
+def cleaning_steps(d: pd.DataFrame, food: pd.DataFrame, types=CORE_TYPES,
+                   drop_databases: tuple[str, ...] = ()) -> pd.DataFrame:
     rows = []
 
     def add(step, mask, note=""):
@@ -33,6 +35,9 @@ def cleaning_steps(d: pd.DataFrame, food: pd.DataFrame, types=CORE_TYPES) -> pd.
     add("Bitki tür düzeyinde", m, "yalnızca cins düzeyinde tanımlanmış bitkiler çıkarıldı")
     m &= d["interactionTypeName"].isin(types)
     add("Etkileşim tipi uygun", m, "ana analiz: " + ", ".join(sorted(types)))
+    if drop_databases:
+        m &= ~d["database"].isin(drop_databases)
+        add("Kaynak uygun", m, "çıkarılan kaynak: " + "; ".join(drop_databases))
     sub = d.loc[m]
     pairs = sub.groupby(["plant_species", "bee_species"], observed=True).ngroups
     rows.append({"adim": "Benzersiz arı-bitki çifti (bağlantı)", "kalan_kayit": pairs,
@@ -60,6 +65,29 @@ def invalid_names(d: pd.DataFrame) -> pd.DataFrame:
         vc.insert(0, "sutun", col)
         out.append(vc)
     return pd.concat(out, ignore_index=True)
+
+
+def genus_filling(rec: pd.DataFrame, min_species: int = 5) -> pd.DataFrame:
+    """Kaynak başına: bir arı bir cinse bağlıysa o cinsin ne kadarına bağlı?
+
+    Her kaynağın kendi bitki listesi içinde, en az min_species türü olan cinslere bakılır.
+    Gözlem verisinde bir arının cinsin bütün türlerine bağlanması enderdir; yüksek oran,
+    bağlantıların cins düzeyinden türlere genişletildiğini düşündürür.
+    """
+    r = rec[["database", "plant", "bee_species"]].astype(str).drop_duplicates()
+    r["genus"] = r["plant"].str.split().str[0]
+    size = r.groupby(["database", "genus"])["plant"].nunique().rename("n_species")
+    g = (r.groupby(["database", "genus", "bee_species"]).size().rename("k").reset_index()
+         .merge(size.reset_index(), on=["database", "genus"]))
+    g = g[g["n_species"] >= min_species]
+    g["pay"] = g["k"] / g["n_species"]
+    out = g.groupby("database").agg(
+        ari_cins_cifti=("pay", "size"),
+        tum_turlere_bagli_oran=("pay", lambda s: (s == 1).mean()),
+        medyan_doluluk=("pay", "median"),
+    )
+    out.insert(0, "baglanti", r.groupby("database").size())
+    return out.sort_values("baglanti", ascending=False).reset_index()
 
 
 def network_summary(d: pd.DataFrame, p: pd.DataFrame, e: pd.DataFrame,

@@ -14,6 +14,9 @@
     "visits",
     "visitsflowersof"
   ],
+  "ana_agdan_cikarilan_kaynaklar": [
+    "Reji Chacko et al. 2024"
+  ],
   "karsilastirma_tanimlari": {
     "grp_ana": "gıda vs diğer (belirsizler hariç)",
     "grp_genis": "baharat/içecek dahil gıda vs geri kalan her şey"
@@ -39,8 +42,8 @@
       "aciklama": "En az 5 kaydı olan bitkiler",
       "ek_analiz": false
     },
-    "reji_chacko_haric": {
-      "aciklama": "En büyük literatür derlemesi hariç",
+    "reji_chacko_dahil": {
+      "aciklama": "Reji Chacko (trophiCH) derlemesi dahil",
       "ek_analiz": false
     },
     "kuzey_amerika": {

@@ -13,6 +13,11 @@ from beelianalyse.load import BINOMIAL, CORE_TYPES
 
 APIS = "Apis mellifera"
 
+# trophiCH (İsviçre besin ağı) derlemesi. Bir arıyı çoğu zaman bir cinsin bütün türlerine
+# bağlar (bkz. overview.genus_filling); tür düzeyinde gözlem gibi ele alınamayacağı için
+# ana analize girmez, yalnızca duyarlılık varyantında kullanılır.
+REJI_CHACKO = "Reji Chacko et al. 2024"
+
 # Doğrudan gıda kullanımları (6.3)
 CORE_FOOD_USES = {
     "fruit", "fruits", "vegetable", "cereal", "pseudocereal", "pulse", "nut",

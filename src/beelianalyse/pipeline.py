@@ -2,7 +2,8 @@
 
 Proje metnindeki bölümlere karşılık gelen çıktılar (results/ altında):
 
-7.1  tables/veri_temizleme.csv, veri_ozeti.csv, etkilesim_tipleri.csv, gecersiz_isimler.csv
+7.1  tables/veri_temizleme.csv, veri_ozeti.csv, etkilesim_tipleri.csv, gecersiz_isimler.csv,
+     kaynak_cins_dolulugu.csv
 7.2  tables/h1_baglanti.csv                 (H1: bağlantı sayısı karşılaştırmaları)
      figures/baglanti_<varyant>.png
 7.3- tables/h2_kirilganlik.csv             (H2: bitki düzeyi dayanıklılık testleri)
@@ -31,6 +32,7 @@ from beelianalyse.foodplants import build_food_class  # noqa: E402
 from beelianalyse.load import BROAD_TYPES, CORE_TYPES, load_interactions  # noqa: E402
 from beelianalyse.network import (  # noqa: E402
     APIS,
+    REJI_CHACKO,
     Incidence,
     NetworkSpec,
     edges,
@@ -41,20 +43,27 @@ from beelianalyse.network import (  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
 
+# Ana ağa ve ondan türeyen varyantlara girmeyen kaynaklar
+MAIN_DROP = (REJI_CHACKO,)
+
 # (spec, açıklama, ek analiz mi)
 VARIANTS = [
-    (NetworkSpec("ana"), "Ana analiz", False),
-    (NetworkSpec("apis_haric", drop_bees=(APIS,)), "Bal arısı hariç (6.8)", False),
-    (NetworkSpec("genis_etkilesim", types=BROAD_TYPES),
+    (NetworkSpec("ana", drop_databases=MAIN_DROP), "Ana analiz", False),
+    (NetworkSpec("apis_haric", drop_bees=(APIS,), drop_databases=MAIN_DROP),
+     "Bal arısı hariç (6.8)", False),
+    (NetworkSpec("genis_etkilesim", types=BROAD_TYPES, drop_databases=MAIN_DROP),
      "interactswith/hashost dahil", False),
-    (NetworkSpec("genis_etkilesim_apis_haric", types=BROAD_TYPES, drop_bees=(APIS,)),
+    (NetworkSpec("genis_etkilesim_apis_haric", types=BROAD_TYPES, drop_bees=(APIS,),
+                 drop_databases=MAIN_DROP),
      "interactswith/hashost dahil, bal arısı hariç", False),
-    (NetworkSpec("en_az_5_kayit", min_records=5), "En az 5 kaydı olan bitkiler", False),
-    (NetworkSpec("reji_chacko_haric", drop_databases=("Reji Chacko et al. 2024",)),
-     "En büyük literatür derlemesi hariç", False),
-    (NetworkSpec("kuzey_amerika", region="N_America"),
+    (NetworkSpec("en_az_5_kayit", min_records=5, drop_databases=MAIN_DROP),
+     "En az 5 kaydı olan bitkiler", False),
+    (NetworkSpec("reji_chacko_dahil"),
+     "Reji Chacko (trophiCH) derlemesi dahil", False),
+    (NetworkSpec("kuzey_amerika", region="N_America", drop_databases=MAIN_DROP),
      "Kuzey Amerika (koordinatlı kayıtlar; ek analiz)", True),
-    (NetworkSpec("avrupa", region="Europe"), "Avrupa (koordinatlı kayıtlar; ek analiz)", True),
+    (NetworkSpec("avrupa", region="Europe", drop_databases=MAIN_DROP),
+     "Avrupa (koordinatlı kayıtlar; ek analiz)", True),
 ]
 
 # Karşılaştırma tanımları: sütun -> açıklama
@@ -236,7 +245,10 @@ def main(argv=None):
     labels = food_labels(food)
 
     # 7.1 Veri setinin genel özellikleri
-    overview.cleaning_steps(d, food).to_csv(tables / "veri_temizleme.csv", index=False)
+    overview.cleaning_steps(d, food, drop_databases=MAIN_DROP).to_csv(
+        tables / "veri_temizleme.csv", index=False)
+    overview.genus_filling(records(d, food, NetworkSpec())).to_csv(
+        tables / "kaynak_cins_dolulugu.csv", index=False)
     overview.interaction_types(d).to_csv(tables / "etkilesim_tipleri.csv", index=False)
     overview.invalid_names(d).to_csv(tables / "gecersiz_isimler.csv", index=False)
 
@@ -266,6 +278,7 @@ def main(argv=None):
     meta = {"n_rand": a.n_rand, "n_perm": a.n_perm, "deterministik_senaryo_tekrari": 100,
             "ana_etkilesim_tipleri": sorted(CORE_TYPES),
             "genis_etkilesim_tipleri": sorted(BROAD_TYPES),
+            "ana_agdan_cikarilan_kaynaklar": list(MAIN_DROP),
             "karsilastirma_tanimlari": FOOD_DEFS, "varyantlar": meta_variants}
     (out / "run_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     print("Bitti:", out)

@@ -1,9 +1,10 @@
 import numpy as np
 import pandas as pd
 
-from beelianalyse import simulate, stats
+from beelianalyse import overview, simulate, stats
 from beelianalyse.foodplants import binomial_key
-from beelianalyse.network import Incidence, food_labels
+from beelianalyse.network import REJI_CHACKO, Incidence, NetworkSpec, food_labels, records
+from beelianalyse.pipeline import VARIANTS
 
 
 def toy():
@@ -94,3 +95,40 @@ def test_stratified_permutation_detects_within_stratum_effect():
     res2 = stats.stratified_permutation(values2, label2, strat2, n_perm=300)
     assert abs(res2["diff_observed"]) > 5
     assert abs(res2["diff_adjusted"]) < abs(res2["diff_observed"])
+
+
+def toy_interactions():
+    rows = [("Osmia mus", f"Rubus {s}", REJI_CHACKO) for s in ("aa", "bb", "cc", "dd", "ee")]
+    rows += [("Osmia mus", "Rubus aa", "iNaturalist"),
+             ("Apis mellifera", "Rubus bb", "iNaturalist")]
+    d = pd.DataFrame(rows, columns=["bee_species", "plant_species", "database"])
+    d["plant_level"] = "species_level"
+    d["interactionTypeName"] = "pollinates"
+    food = pd.DataFrame({"plant_species": d["plant_species"].unique()})
+    food["accepted_key"] = food["plant_species"].str.lower()
+    return d, food
+
+
+def test_only_the_sensitivity_variant_uses_reji_chacko():
+    d, food = toy_interactions()
+    for spec, _, _ in VARIANTS:
+        if spec.region is not None:
+            assert REJI_CHACKO in spec.drop_databases
+            continue
+        used = set(records(d, food, spec)["database"])
+        assert (REJI_CHACKO in used) == (spec.name == "reji_chacko_dahil"), spec.name
+
+
+def test_cleaning_steps_reports_dropped_source():
+    d, food = toy_interactions()
+    t = overview.cleaning_steps(d, food, drop_databases=(REJI_CHACKO,)).set_index("adim")
+    assert t.loc["Etkileşim tipi uygun", "kalan_kayit"] == 7
+    assert t.loc["Kaynak uygun", "kalan_kayit"] == 2
+
+
+def test_genus_filling_flags_fully_linked_genera():
+    d, food = toy_interactions()
+    t = overview.genus_filling(records(d, food, NetworkSpec()))
+    r = t.set_index("database").loc[REJI_CHACKO]
+    assert r["baglanti"] == 5
+    assert r["tum_turlere_bagli_oran"] == 1.0
