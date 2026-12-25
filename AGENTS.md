@@ -9,7 +9,7 @@ olmadığını sınamak.
 
 ## Güncel sonuç
 
-- **H1:** zayıf destek; farkın çoğu gözlem yoğunluğundan geliyor.
+- **H1:** zayıf destek; farkın çoğu gözlem yoğunluğundan geliyor ve kalan fark gıda tanımına duyarlı.
 - **H2:** desteklenmiyor.
 
 ## Veri

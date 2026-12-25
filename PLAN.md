@@ -4,11 +4,11 @@ Yapılacak işler, önem sırasıyla. Biten iş buradan silinir ve [`DEVLOG.md`]
 
 ## Öncelikli
 
-- [ ] **Gıda sınıflandırmasını elle denetle.** Gıda listesinden rastgele 50–100 bitki ve sınır
-      vakalar. Bilinen örnekler: böğürtlen (*Rubus fruticosus*) "diğer", peygamber çiçeği
-      (*Centaurea cyanus*) "gıda" sayılıyor.
-- [ ] **GRIN'de kullanım kaydı olmayan bitkileri değerlendir.** Ana ağda "diğer" grubundaki
-      5.364 bitkinin 2.800'ünün hiçbir kullanım kaydı yok; "belirsiz" sayılmaları sonucu değiştiriyor mu?
+- [ ] **Denetim tablolarını onayla.** `data/audit/gida_denetimi.csv` ve `gida_urun_turu.csv`
+      taslaktır; bir proje üyesi `onay` sütununu doldurmalı.
+- [ ] **Ana gıda tanımına karar ver.** Kullanım kaydı olmayan 2.800 bitki "diğer" grubunda mı kalsın,
+      "belirsiz" mi sayılsın? Taşınırsa H1'in kontrollü farkı anlamlılığını yitiriyor
+      ([rapor](docs/raporlar/06-gida-tanimi.md)).
 - [ ] **Tekrarlı satırları incele.** Ana etkileşim tiplerinde, `id` dışında birebir aynı yaklaşık
       30 bin satır var. Kayıt sayısını şişiriyorlarsa çıkar ve etkisini raporla.
 - [ ] **Redhead ve ark. 2018 kaynağına karar ver.** Bağlantıları cinsten türlere genişletilmiş

@@ -4,6 +4,13 @@ Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
 
 ## 25 Aralık 2026
 
+### Gıda sınıflandırması denetlendi
+- 100 bitkilik rastgele örneklem ve bilinen yanlışlar `data/audit/` altına yazıldı; 401 gıda bitkisi
+  "yetiştirilen ürün" ve "yabani ya da az kullanılan" diye ayrıldı. Tablolar onay bekliyor.
+- `label_sensitivity` eklendi: ana ağdaki H1 ve H2 testlerini yedi gıda tanımıyla yineler.
+- **Etkisi:** H2 hiçbir tanımda desteklenmiyor. H1'in kontrollü farkı, kullanım kaydı olmayan bitkiler
+  çıkarılınca 1,11'den 1,07'ye iniyor (p = 0,095). Ana tanım değiştirilmedi.
+
 ### Modüler yapı ve belgeler
 - Kod `data`, `network`, `analysis`, `reporting` ve `pipeline` alt paketlerine ayrıldı; testler aynı
   düzene geçti. Hesaplamalar değişmedi: 8 varyantın tam çalıştırması aynı tabloları

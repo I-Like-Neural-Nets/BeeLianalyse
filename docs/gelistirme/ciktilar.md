@@ -13,3 +13,4 @@
 | [`tables/h1_baglanti.csv`](../../results/tables/h1_baglanti.csv) | H1: her varyant ve gıda tanımı için ham, seyreltilmiş, permütasyon, NB regresyon ve eşleştirilmiş çift sonuçları (7.2) |
 | [`tables/h2_kirilganlik.csv`](../../results/tables/h2_kirilganlik.csv) | H2: her varyant, senaryo ve ölçüt için ham testler, permütasyon ve bağlantı + kayıt kontrollü model (`ayni_baglanti_coef`) (7.3–7.6) |
 | [`tables/h2_egriler.csv`](../../results/tables/h2_egriler.csv) | Simülasyon eğrileri: her çıkarma oranında grup ortalaması ve %95 aralık |
+| [`tables/duyarlilik_gida_h1.csv`](../../results/tables/duyarlilik_gida_h1.csv), [`duyarlilik_gida_h2.csv`](../../results/tables/duyarlilik_gida_h2.csv) | Ana ağda H1 ve H2 testleri, yedi farklı gıda tanımıyla. `python -m beelianalyse.pipeline.label_sensitivity` üretir; ana komuttan sonra ayrıca çalıştırılır |

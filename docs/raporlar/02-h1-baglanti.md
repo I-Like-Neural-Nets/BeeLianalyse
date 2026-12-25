@@ -29,7 +29,7 @@ beklenen arı türü sayısı. Bu yüzden "Ana" ve "En az 5 kayıt" satırların
 | Varyant | Permütasyon: düzeltilmiş fark (log bağlantı), p | NB oran oranı [%95 GA], p | NB + kaynak sayısı, p | Eşleştirilmiş çift: n, ort. fark, p |
 |---|---|---|---|---|
 | Ana | 0,072, p < 0,001 | 1,11 [1,03–1,19], p = 0,007 | 1,04, p = 0,35 | 352, +2,6, p < 0,001 |
-| Bal arısı hariç | 0,092, p < 0,001 | 1,14 [1,06–1,23], p < 0,001 | 1,08, p = 0,04 | 310, +3,2, p < 0,001 |
+| Bal arısı hariç | 0,091, p < 0,001 | 1,14 [1,06–1,23], p < 0,001 | 1,08, p = 0,04 | 310, +3,2, p < 0,001 |
 | Geniş etkileşim | 0,103, p < 0,001 | 1,15 [1,08–1,23], p < 0,001 | 1,11, p = 0,001 | 396, +3,1, p < 0,001 |
 | Geniş etkileşim, bal arısı hariç | 0,120, p < 0,001 | 1,20 [1,12–1,28], p < 0,001 | 1,16, p < 0,001 | 351, +4,2, p < 0,001 |
 | En az 5 kayıt | 0,125, p < 0,001 | 1,14 [1,05–1,23], p = 0,002 | 1,05, p = 0,23 | 204, +4,5, p < 0,001 |
@@ -49,8 +49,10 @@ beklenen arı türü sayısı. Bu yüzden "Ana" ve "En az 5 kayıt" satırların
   yoğunluğundan geliyor: ana ağda log ölçeğindeki ham farkın (0,39) yalnızca yaklaşık beşte biri
   (0,07) kalıyor. Kayıt sayısı ve familya kontrol edildiğinde bölgesel olmayan varyantlarda, Reji
   Chacko'suz ağlarda, gıda bitkilerinin yaklaşık %7–20 daha fazla arı türü var. Bu fazlalık üç
-  testte de anlamlı. Yine de iki çekince var: veri kaynağı sayısı da kontrol edilince ana ağda
-  kayboluyor (1,04, p = 0,35) ve Kuzey Amerika'da hiçbir kontrollü testte görülmüyor. H1 için en
+  testte de anlamlı. Yine de üç çekince var: veri kaynağı sayısı da kontrol edilince ana ağda
+  kayboluyor (1,04, p = 0,35), Kuzey Amerika'da hiçbir kontrollü testte görülmüyor ve GRIN'de
+  kullanım kaydı olmayan bitkiler çıkarılınca anlamlılığını yitiriyor (1,07, p = 0,095;
+  [denetim](06-gida-tanimi.md)). H1 için en
   savunulabilir yargı: **gıda bitkileri biraz daha fazla arı türüyle bağlantılı görünüyor, ama ham
   farkın çoğu daha sık ve daha çok kaynakta gözlenmelerinden kaynaklanıyor.**
 

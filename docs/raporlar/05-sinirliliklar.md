@@ -14,5 +14,8 @@
   çıkarıldığında H1 ve H2 yargıları değişmedi (NB oran oranı 1,13; H2 katsayısı −0,007).
 - **Sınıflandırma GRIN'e bağlı.** GRIN'de bulunmayan yerel gıda bitkileri "belirsiz" grubuna
   düşmüş olabilir.
+- **"Diğer" grubu kesin değil.** 5.364 bitkinin 2.800'ünün GRIN'de hiçbir kullanım kaydı yok. Bunlar
+  dışarıda bırakılınca H1'deki kontrollü fark anlamlılığını yitiriyor
+  ([gıda sınıflandırmasının denetimi](06-gida-tanimi.md)).
 - **Çoklu test.** Çok sayıda karşılaştırma yapıldı; tek bir p < 0,05 sonucu şans eseri çıkmış
   olabilir. Yorumlar varyantlar arasında tutarlı örüntülere dayandırıldı.

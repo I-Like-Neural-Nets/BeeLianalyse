@@ -13,6 +13,7 @@
 3. [H2: arı kaybına dayanıklılık](raporlar/03-h2-kirilganlik.md)
 4. [Bal arısının etkisi](raporlar/04-bal-arisi.md)
 5. [Sınırlılıklar](raporlar/05-sinirliliklar.md)
+6. [Gıda sınıflandırmasının denetimi](raporlar/06-gida-tanimi.md)
 
 Arşiv: [ilk analiz raporu](raporlar/arsiv/ilk-analiz.md) (eski, sayıları güncel değil)
 

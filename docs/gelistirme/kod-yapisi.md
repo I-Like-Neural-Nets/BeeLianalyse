@@ -15,12 +15,14 @@ src/beelianalyse/
 ├── analysis/             hesaplamalar
 │   ├── simulate.py       arı kaybı senaryoları
 │   ├── stats.py          istatistiksel testler
-│   └── hypotheses.py     H1 ve H2 sonuç satırları
+│   ├── hypotheses.py     H1 ve H2 sonuç satırları
+│   └── label_variants.py gıda etiketinin farklı tanımları
 ├── reporting/
 │   └── plots.py          grafikler
 └── pipeline/
     ├── variants.py       çalıştırılan varyantlar
-    └── run.py            tüm analizin akışı
+    ├── run.py            tüm analizin akışı
+    └── label_sensitivity.py  testleri farklı gıda tanımlarıyla yineler
 ```
 
 `tests/` aynı klasörleri izler; ortak örnek veriler `tests/helpers.py` içindedir.

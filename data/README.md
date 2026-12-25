@@ -24,3 +24,8 @@ Gıda sınıflandırması için `taxonomy_use` tablosu kullanılır (`data/exter
 `python -m beelianalyse.data.foodplants` ile indirilir). Kaynak: USDA, Agricultural Research
 Service, GRIN-Global. https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomysearcheco
 Çıktı: `data/processed/plant_food_class.csv` (tür, kabul edilmiş ad, gıda kullanımları).
+
+## Elle denetim
+
+`data/audit/`: gıda sınıflandırmasının denetim tabloları. `onay` sütunu boş satırlar henüz
+onaylanmamıştır. Açıklama: [`docs/raporlar/06-gida-tanimi.md`](../docs/raporlar/06-gida-tanimi.md).
