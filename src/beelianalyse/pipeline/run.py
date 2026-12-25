@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -68,11 +69,40 @@ def run_variant(d, food, labels, spec, n_rand, n_perm):
     return p, e, inc, pd.DataFrame(h1), pd.DataFrame(h2), pd.DataFrame(curves), sims
 
 
+_data: dict = {}  # her işçi süreçte bir kez yüklenen veri
+
+
+def _load_data():
+    food = build_food_class()
+    _data.update(d=load_interactions(), food=food, labels=food_labels(food))
+
+
+def _variant_job(job):
+    """Bir varyantı çalıştırır, tablosunu ve grafiklerini yazar; ortak tablolara girecek
+    satırları döndürür."""
+    (spec, desc, exploratory), n_rand, n_perm, out = job
+    d = _data["d"]
+    p, e, inc, h1, h2, cv, sims = run_variant(
+        d, _data["food"], _data["labels"], spec, n_rand, n_perm)
+    for t in (h1, h2, cv):
+        t.insert(1, "ek_analiz", exploratory)
+    tables, figures = out / "tables", out / "figures"
+    p.to_csv(tables / f"bitkiler_{spec.name}.csv", index=False)
+    plot_degree(p, figures / f"baglanti_{spec.name}.png", f"Bağlantı sayısı: {desc}")
+    plot_simulation(sims, figures / f"simulasyon_{spec.name}.png",
+                    f"Arı kaybı simülasyonları: {desc}")
+    if spec.name == "ana":
+        overview.network_summary(d, p, e, len(inc.bees)).to_csv(
+            tables / "veri_ozeti.csv", index=False)
+    return h1, h2, cv
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-rand", type=int, default=1000, help="rastgele senaryo tekrarı")
     ap.add_argument("--n-perm", type=int, default=2000, help="permütasyon sayısı")
     ap.add_argument("--variants", nargs="*", default=None)
+    ap.add_argument("--workers", type=int, default=4, help="aynı anda çalışan varyant sayısı")
     ap.add_argument("--out", type=Path, default=RESULTS_DIR, help="çıktı klasörü")
     a = ap.parse_args(argv)
 
@@ -82,7 +112,6 @@ def main(argv=None):
     figures.mkdir(parents=True, exist_ok=True)
     d = load_interactions()
     food = build_food_class()
-    labels = food_labels(food)
 
     # 7.1 Veri setinin genel özellikleri
     overview.cleaning_steps(d, food, drop_databases=MAIN_DROP).to_csv(
@@ -92,29 +121,21 @@ def main(argv=None):
     overview.interaction_types(d).to_csv(tables / "etkilesim_tipleri.csv", index=False)
     overview.invalid_names(d).to_csv(tables / "gecersiz_isimler.csv", index=False)
 
+    chosen = [v for v in VARIANTS if not a.variants or v[0].name in a.variants]
+    jobs = [(v, a.n_rand, a.n_perm, out) for v in chosen]
     h1s, h2s, cvs, meta_variants = [], [], [], {}
-    for spec, desc, exploratory in VARIANTS:
-        if a.variants and spec.name not in a.variants:
-            continue
-        print(f"[{spec.name}] {desc}", flush=True)
-        p, e, inc, h1, h2, cv, sims = run_variant(d, food, labels, spec, a.n_rand, a.n_perm)
-        for t in (h1, h2, cv):
-            t.insert(1, "ek_analiz", exploratory)
-        p.to_csv(tables / f"bitkiler_{spec.name}.csv", index=False)
-        plot_degree(p, figures / f"baglanti_{spec.name}.png", f"Bağlantı sayısı: {desc}")
-        plot_simulation(sims, figures / f"simulasyon_{spec.name}.png",
-                        f"Arı kaybı simülasyonları: {desc}")
-        if spec.name == "ana":
-            overview.network_summary(d, p, e, len(inc.bees)).to_csv(
-                tables / "veri_ozeti.csv", index=False)
-        h1s.append(h1)
-        h2s.append(h2)
-        cvs.append(cv)
-        meta_variants[spec.name] = {"aciklama": desc, "ek_analiz": exploratory}
-        # Her varyanttan sonra yaz: çalıştırma yarıda kalırsa biten varyantlar kaybolmasın
-        pd.concat(h1s).to_csv(tables / "h1_baglanti.csv", index=False)
-        pd.concat(h2s).to_csv(tables / "h2_kirilganlik.csv", index=False)
-        pd.concat(cvs).to_csv(tables / "h2_egriler.csv", index=False)
+    with ProcessPoolExecutor(a.workers, initializer=_load_data) as pool:
+        for (spec, desc, exploratory), (h1, h2, cv) in zip(chosen, pool.map(_variant_job, jobs),
+                                                           strict=True):
+            print(f"[{spec.name}] {desc}", flush=True)
+            h1s.append(h1)
+            h2s.append(h2)
+            cvs.append(cv)
+            meta_variants[spec.name] = {"aciklama": desc, "ek_analiz": exploratory}
+            # Her varyanttan sonra yaz: çalıştırma yarıda kalırsa bitenler kaybolmasın
+            pd.concat(h1s).to_csv(tables / "h1_baglanti.csv", index=False)
+            pd.concat(h2s).to_csv(tables / "h2_kirilganlik.csv", index=False)
+            pd.concat(cvs).to_csv(tables / "h2_egriler.csv", index=False)
     meta = {"n_rand": a.n_rand, "n_perm": a.n_perm, "deterministik_senaryo_tekrari": 100,
             "ana_etkilesim_tipleri": sorted(CORE_TYPES),
             "genis_etkilesim_tipleri": sorted(BROAD_TYPES),
