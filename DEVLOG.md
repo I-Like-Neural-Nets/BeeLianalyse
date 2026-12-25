@@ -4,6 +4,11 @@ Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
 
 ## 25 Aralık 2026
 
+### README yeniden tasarlandı
+- Rozetler, renkli sonuç tabloları, analiz akış şeması (Mermaid) ve GitHub not kutuları eklendi.
+- H1 ve H2 raporlarının önemli kısımları ile ana ağın bağlantı ve simülasyon grafikleri README'ye
+  girdi; diğer varyantların grafikleri açılır bölümde.
+
 ### Kopya kayıtlar ana analizden çıkarıldı
 - Kesin kopyalar artık ağ kurulurken bütün varyantlardan çıkarılıyor; 8 varyant ve duyarlılık
   analizleri yeniden çalıştırıldı. Ana ağda 264.649 yerine 230.231 kayıt var, bağlantılar aynı.
