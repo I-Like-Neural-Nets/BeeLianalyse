@@ -21,4 +21,5 @@ Kaynak ve dosya ayrıntıları: [`data/README.md`](../../data/README.md).
 ## Tekrarlı kayıtlar
 
 Aynı arı–bitki çiftinin kayıtları tek bağlantı sayılır. Ham kayıt sayısı, gözlem yoğunluğunun
-ölçüsü olarak ayrıca tutulur.
+ölçüsü olarak ayrıca tutulur. Bu sayının yaklaşık %13'ü gerçek kopyalardan geliyor; ana analiz henüz
+onları çıkarmıyor ([tekrarlı kayıtlar](../raporlar/07-tekrarli-kayitlar.md)).

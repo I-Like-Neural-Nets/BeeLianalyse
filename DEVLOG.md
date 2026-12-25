@@ -4,6 +4,15 @@ Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
 
 ## 25 Aralık 2026
 
+### Tekrarlı kayıtlar incelendi
+- Ana ağdaki kayıtların %13'ü (34.418) kesin kopya çıktı: yedi kaynak hem GitHub deposundan hem
+  çatalından okunmuş, iNaturalist gözlemlerinin bir kısmı iki kez yazılmış, bazı araştırmalar iki
+  derlemeye girmiş.
+- `data/duplicates.py` ve `duplicate_sensitivity` eklendi. Duyarlılık analizlerinin ortak kodu
+  `repeat_tests.py` dosyasına taşındı; gıda tanımı sonuçları bayt bayt aynı.
+- **Etkisi:** H1 oranı 1,11'den 1,09'a iniyor, seyreltme anlamlılığını yitiriyor. H2 değişmiyor. Ana
+  analiz henüz değiştirilmedi.
+
 ### Gıda sınıflandırması denetlendi
 - 100 bitkilik rastgele örneklem ve bilinen yanlışlar `data/audit/` altına yazıldı; 401 gıda bitkisi
   "yetiştirilen ürün" ve "yabani ya da az kullanılan" diye ayrıldı. Tablolar onay bekliyor.

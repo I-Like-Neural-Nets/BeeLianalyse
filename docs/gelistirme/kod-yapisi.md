@@ -7,6 +7,7 @@ src/beelianalyse/
 │   ├── download.py       Zenodo'dan indirme, md5 doğrulama
 │   ├── load.py           CSV okuma, koordinat denetimi, parquet
 │   ├── foodplants.py     GRIN ile gıda sınıflandırması
+│   ├── duplicates.py     tekrarlı kayıtları bulma
 │   └── overview.py       temizleme dökümü, kaynak denetimi
 ├── network/              ağ
 │   ├── spec.py           ağa hangi kayıtların gireceği
@@ -22,7 +23,9 @@ src/beelianalyse/
 └── pipeline/
     ├── variants.py       çalıştırılan varyantlar
     ├── run.py            tüm analizin akışı
-    └── label_sensitivity.py  testleri farklı gıda tanımlarıyla yineler
+    ├── repeat_tests.py   testleri farklı bitki tablolarıyla yineleyen ortak kod
+    ├── label_sensitivity.py      gıda tanımı duyarlılığı
+    └── duplicate_sensitivity.py  tekrarlı kayıt duyarlılığı
 ```
 
 `tests/` aynı klasörleri izler; ortak örnek veriler `tests/helpers.py` içindedir.

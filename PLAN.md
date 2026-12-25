@@ -9,8 +9,9 @@ Yapılacak işler, önem sırasıyla. Biten iş buradan silinir ve [`DEVLOG.md`]
 - [ ] **Ana gıda tanımına karar ver.** Kullanım kaydı olmayan 2.800 bitki "diğer" grubunda mı kalsın,
       "belirsiz" mi sayılsın? Taşınırsa H1'in kontrollü farkı anlamlılığını yitiriyor
       ([rapor](docs/raporlar/06-gida-tanimi.md)).
-- [ ] **Tekrarlı satırları incele.** Ana etkileşim tiplerinde, `id` dışında birebir aynı yaklaşık
-      30 bin satır var. Kayıt sayısını şişiriyorlarsa çıkar ve etkisini raporla.
+- [ ] **Kesin kopyaları ana analizden çıkar.** 34.418 kayıt (%13). Önce UMMZ kaynağına bak, sonra 8
+      varyantı yeniden çalıştır; tablolar, raporlar ve proje raporundaki sayılar değişir
+      ([rapor](docs/raporlar/07-tekrarli-kayitlar.md)).
 - [ ] **Redhead ve ark. 2018 kaynağına karar ver.** Bağlantıları cinsten türlere genişletilmiş
       görünüyor. Yöntemini oku; gerekirse ana ağdan çıkar.
 

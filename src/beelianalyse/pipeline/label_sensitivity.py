@@ -8,32 +8,21 @@ Ham veri gerekmez; pipeline'ın yazdığı bitkiler_ana.csv yeterlidir.
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
 
-from beelianalyse.analysis.hypotheses import h1_tests, h2_tests
 from beelianalyse.analysis.label_variants import LABELS, label_variants
 from beelianalyse.paths import FOOD_AUDIT_CSV, FOOD_KIND_CSV, RESULTS_DIR
-
-SCENARIOS = ("random", "generalist_first", "specialist_first")
-
-
-def _one(job: tuple[str, pd.DataFrame, int]) -> tuple[dict, list[dict]]:
-    name, p, n_perm = job
-    base = {"tanim": name, "aciklama": LABELS[name]}
-    return h1_tests(p, None, "_label", n_perm, base), h2_tests(p, "_label", SCENARIOS, n_perm, base)
+from beelianalyse.pipeline.repeat_tests import repeat_tests
 
 
 def run(plants: pd.DataFrame, audit: pd.DataFrame, kind: pd.DataFrame,
-        n_perm: int = 2000, workers: int = 4) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Tanımlar birbirinden bağımsızdır; ayrı süreçlerde çalışır."""
+        n_perm: int = 2000) -> tuple[pd.DataFrame, pd.DataFrame]:
     labels = label_variants(plants, audit, kind)
-    jobs = [(name, plants.assign(_label=labels[name]), n_perm) for name in LABELS]
-    with ProcessPoolExecutor(workers) as pool:
-        done = list(pool.map(_one, jobs))
-    return pd.DataFrame([h1 for h1, _ in done]), pd.DataFrame([r for _, h2 in done for r in h2])
+    return repeat_tests([({"tanim": name, "aciklama": LABELS[name]},
+                          plants.assign(_label=labels[name]), "_label", n_perm)
+                         for name in LABELS])
 
 
 def main() -> None:

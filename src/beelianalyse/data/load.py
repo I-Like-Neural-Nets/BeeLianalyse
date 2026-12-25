@@ -21,6 +21,10 @@ COLUMNS = [
     "x",
     "y",
     "database",
+    "referenceCitation",
+    "referenceDoi",
+    "sourceArchiveURI",
+    "sourceCatalogNumber",
     "bee_endemic",
     "plant_endemic",
 ]
@@ -81,9 +85,12 @@ def build_interactions(csv: Path = RAW_DIR / "GloBI_Curated.csv") -> pd.DataFram
 
 
 def load_interactions(rebuild: bool = False) -> pd.DataFrame:
-    if rebuild or not INTERACTIONS_PARQUET.exists():
-        PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-        build_interactions().to_parquet(INTERACTIONS_PARQUET, index=False)
+    if not rebuild and INTERACTIONS_PARQUET.exists():
+        df = pd.read_parquet(INTERACTIONS_PARQUET)
+        if set(COLUMNS) <= set(df.columns):  # eski sürümden kalan tabloda yeni sütunlar yoktur
+            return df
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    build_interactions().to_parquet(INTERACTIONS_PARQUET, index=False)
     return pd.read_parquet(INTERACTIONS_PARQUET)
 
 
