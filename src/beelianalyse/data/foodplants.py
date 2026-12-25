@@ -26,16 +26,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from beelianalyse.data import RAW_DIR
+from beelianalyse.paths import FOOD_CLASS_CSV, GRIN_DIR
 
 GRIN_URL = "https://npgsweb.ars-grin.gov/gringlobal/uploads/documents/taxonomy_data.cab"
-EXTERNAL_DIR = RAW_DIR.parent / "external" / "grin"
-FOOD_CLASS_CSV = RAW_DIR.parent / "processed" / "plant_food_class.csv"
 
 SPICE_TYPES = {"flavoring", "sweetener"}
 
 
-def download_grin(dest: Path = EXTERNAL_DIR, force: bool = False) -> Path:
+def download_grin(dest: Path = GRIN_DIR, force: bool = False) -> Path:
     """GRIN taxonomy arşivini indirir ve açar (7z veya cabextract gerekir)."""
     dest.mkdir(parents=True, exist_ok=True)
     if not force and (dest / "taxonomy_use.txt").exists():
@@ -72,7 +70,7 @@ def binomial_key(name: str) -> str | None:
     return f"{s[0]} {s[1]}".lower()
 
 
-def grin_tables(src: Path = EXTERNAL_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
+def grin_tables(src: Path = GRIN_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(isim tablosu, gıda tablosu) döndürür; ikisi de kabul edilmiş binomiale göre."""
     sp = _read(src / "taxonomy_species.txt",
                usecols=["taxonomy_species_id", "current_taxonomy_species_id", "name"])
@@ -115,7 +113,7 @@ def grin_tables(src: Path = EXTERNAL_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     return names, uses
 
 
-def classify(plants: pd.Series, src: Path = EXTERNAL_DIR) -> pd.DataFrame:
+def classify(plants: pd.Series, src: Path = GRIN_DIR) -> pd.DataFrame:
     """GloBI tür adlarını sınıflandırır.
 
     Dönen sütunlar: plant_species, accepted_key, in_grin, is_food, food_uses, other_uses
@@ -132,7 +130,7 @@ def classify(plants: pd.Series, src: Path = EXTERNAL_DIR) -> pd.DataFrame:
 
 
 def build_food_class(rebuild: bool = False) -> pd.DataFrame:
-    from beelianalyse.load import load_interactions
+    from beelianalyse.data.load import load_interactions
 
     if FOOD_CLASS_CSV.exists() and not rebuild:
         return pd.read_csv(FOOD_CLASS_CSV)

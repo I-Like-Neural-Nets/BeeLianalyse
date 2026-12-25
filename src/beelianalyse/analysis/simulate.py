@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from beelianalyse.network import Incidence
+from beelianalyse.network.build import Incidence
 
 GRID = np.round(np.linspace(0, 1, 21), 2)  # çıkarılan arı oranı
 METRICS = ("connected", "retained", "lost_half")

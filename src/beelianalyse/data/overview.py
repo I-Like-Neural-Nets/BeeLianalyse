@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from beelianalyse.load import BINOMIAL, CORE_TYPES
+from beelianalyse.data.load import BINOMIAL, CORE_TYPES
 
 
 def cleaning_steps(d: pd.DataFrame, food: pd.DataFrame, types=CORE_TYPES,

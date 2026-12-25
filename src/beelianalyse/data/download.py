@@ -6,9 +6,10 @@ import hashlib
 import urllib.request
 from pathlib import Path
 
+from beelianalyse.paths import RAW_DIR
+
 RECORD_ID = "18303036"
 BASE_URL = f"https://zenodo.org/api/records/{RECORD_ID}/files"
-RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 # Dosya adı -> md5 (Zenodo kaydındaki değerler)
 FILES: dict[str, str] = {

@@ -6,10 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from beelianalyse.data import RAW_DIR
-
-PROCESSED_DIR = RAW_DIR.parent / "processed"
-INTERACTIONS_PARQUET = PROCESSED_DIR / "interactions.parquet"
+from beelianalyse.paths import INTERACTIONS_PARQUET, PROCESSED_DIR, RAW_DIR
 
 COLUMNS = [
     "id",
