@@ -9,7 +9,7 @@ daha çok arı türüyle bağlantılı ve arı kaybına daha dayanıklı olup ol
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Lisans](https://img.shields.io/badge/Lisans-MIT-yellow?style=for-the-badge)
+[![Lisans](https://img.shields.io/badge/Lisans-MIT-yellow?style=for-the-badge)](LICENSE)
 ![Veri](https://img.shields.io/badge/Veri-CC_BY_4.0-lightgrey?style=for-the-badge)
 
 ![H1](https://img.shields.io/badge/H1_bağlantı-zayıf_destek-F2A900?style=flat-square)
@@ -244,6 +244,8 @@ Noori, S., Seltmann, K., Orr, M. (2026). *A curated and integrated dataset for e
 bee-plant interactions.* Zenodo. [doi:10.5281/zenodo.18303036](https://doi.org/10.5281/zenodo.18303036) · CC BY 4.0
 <br>
 USDA, Agricultural Research Service, GRIN-Global Taxonomy · Ayrıntılar: [`data/README.md`](data/README.md)
+<br>
+Kod [MIT lisansıyla](LICENSE) dağıtılır; veri setleri kendi lisanslarına tabidir.
 
 <sub>🐝 Arılar olmadan sofralarımız eksik kalır.</sub>
 

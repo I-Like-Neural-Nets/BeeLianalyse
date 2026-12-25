@@ -4,6 +4,9 @@ Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
 
 ## 25 Aralık 2026
 
+### Lisans eklendi
+- `LICENSE` dosyası eklendi (MIT, `pyproject.toml` ile aynı). Lisans kodu kapsar; veri CC BY 4.0 olarak kalır.
+
 ### README yeniden tasarlandı
 - Rozetler, renkli sonuç tabloları, analiz akış şeması (Mermaid) ve GitHub not kutuları eklendi.
 - H1 ve H2 raporlarının önemli kısımları ile ana ağın bağlantı ve simülasyon grafikleri README'ye

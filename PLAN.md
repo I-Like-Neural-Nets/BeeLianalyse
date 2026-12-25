@@ -30,5 +30,4 @@ Yapılacak işler, önem sırasıyla. Biten iş buradan silinir ve [`DEVLOG.md`]
 
 ## Depo
 
-- [ ] `LICENSE` dosyası ekle (`pyproject.toml` MIT diyor).
 - [ ] GitHub Actions ile `pytest` ve `ruff` çalıştır.
