@@ -1,0 +1,18 @@
+# Sınırlılıklar
+
+- **Etkileşim tozlaşma demek değil.** Bir arının bitkiyi ziyaret etmesi onu tozlaştırdığını
+  göstermez; kayıtlarda tozlaştırma etkinliği bilgisi yok.
+- **Diğer tozlayıcılar veride yok.** Sinek, kelebek, kuş gibi tozlayıcılar ile rüzgârla tozlaşma
+  hesaba katılmıyor. Arı bağlantısını kaybeden bir bitkinin üremesi durmayabilir.
+- **Örnekleme yanlılığı en güçlü etken.** Gıda bitkileri (çoğunlukla ekili) daha sık gözlemleniyor;
+  bu yüzden ham karşılaştırmalar tek başına yanıltıcı.
+- **Simülasyonlar öngörü değil.** Gerçekte hangi türlerin kaybolacağını değil, bu ağ üzerinde farklı
+  kayıp senaryolarının sonuçlarını gösterir.
+- **Başka genişletilmiş kaynaklar olabilir.** Redhead ve ark. 2018 de benzer bir örüntü gösteriyor
+  (cinslerin %72'sinde bütün türlere bağlı), ama ana ağdaki bağlantıların yalnızca %4'ü (2.114)
+  sadece ondan geliyor. Ayrı bir denetimde (300 tekrar, 1000 permütasyon) bu kaynak da
+  çıkarıldığında H1 ve H2 yargıları değişmedi (NB oran oranı 1,13; H2 katsayısı −0,007).
+- **Sınıflandırma GRIN'e bağlı.** GRIN'de bulunmayan yerel gıda bitkileri "belirsiz" grubuna
+  düşmüş olabilir.
+- **Çoklu test.** Çok sayıda karşılaştırma yapıldı; tek bir p < 0,05 sonucu şans eseri çıkmış
+  olabilir. Yorumlar varyantlar arasında tutarlı örüntülere dayandırıldı.

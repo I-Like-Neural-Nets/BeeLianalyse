@@ -1,0 +1,43 @@
+# DEVLOG
+
+Yapılan işler, en yenisi üstte. Yapılacaklar: [`PLAN.md`](PLAN.md).
+
+## 25 Aralık 2026
+
+### Modüler yapı ve belgeler
+- Kod `data`, `network`, `analysis`, `reporting` ve `pipeline` alt paketlerine ayrıldı; testler aynı
+  düzene geçti. Hesaplamalar değişmedi: 8 varyantın tam çalıştırması aynı tabloları
+  ve grafikleri bayt bayt üretti.
+- Komutlar değişti: `beelianalyse.data` → `beelianalyse.data.download`, `beelianalyse.load` →
+  `beelianalyse.data.load`, `beelianalyse.foodplants` → `beelianalyse.data.foodplants`.
+- `docs/` klasörü kuruldu. README'deki sonuçlar konu başına raporlara bölündü, `results/RAPOR.md`
+  arşive taşındı.
+- `PLAN.md` ve `DEVLOG.md` eklendi; `AGENTS.md` Türkçe proje özeti oldu.
+
+### Ana ağ değişti
+- Reji Chacko ve ark. 2024 (trophiCH) ana ağdan çıkarıldı. Eski ağdaki bağlantıların %53'ü yalnızca
+  bu kaynaktan geliyordu ve kaynak, cins düzeyindeki kayıtlardan tür bağlantıları türetiyor.
+- Eski ana ağ `reji_chacko_dahil` varyantı olarak kaldı.
+- Kaynak denetimi eklendi: `kaynak_cins_dolulugu.csv`.
+- **Etkisi:** H1'de kontrollü küçük fark kaldı (oran 1,11). H2'deki küçük avantaj kayboldu
+  (+0,025 → −0,004).
+
+### Depo incelemesi
+- Ham verinin md5'i doğrulandı, 8 varyant yeniden çalıştırıldı, sonuçlar aynı çıktı.
+
+## 21 Aralık 2026
+
+- 8 varyantın hepsi tam ayarlarla çalıştırıldı (1000 tekrar, 2000 permütasyon). `reji_chacko_haric`,
+  `kuzey_amerika` ve `avrupa` varyantları ile kontrollü test tabloları eklendi.
+- README'ye permütasyon, regresyon ve eşleştirme sonuçları girdi. H2'nin bağlantı sayısının ötesinde
+  desteklenmediği görüldü.
+- Pipeline sonuçları her varyanttan sonra yazmaya başladı; önceden yarıda kalan çalıştırma kontrollü
+  test tablolarını kaybediyordu.
+- `numpy>=2.0` zorunlu oldu (`np.trapezoid` için).
+
+## 19 Aralık 2026
+
+- Depo kuruldu; kod, gıda sınıflandırması ve ilk sonuçlar eklendi.
+- İndirilen veriler ve arşivler `.gitignore`'a alındı.
+- README'ye ilk H1 ve H2 bulguları yazıldı. Bunlar yarıda kalan bir çalıştırmaya dayanıyordu.
+- Ajan kuralları için `AGENTS.md` eklendi.

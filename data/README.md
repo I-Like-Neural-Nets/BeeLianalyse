@@ -7,7 +7,7 @@ for exploring global bee-plant interactions.* Zenodo. https://doi.org/10.5281/ze
 `data/raw/` git'e eklenmez. Yeniden indirmek için:
 
 ```bash
-python -m beelianalyse.data
+python -m beelianalyse.data.download
 ```
 
 | Dosya | Boyut | Satır | İçerik |
@@ -21,6 +21,6 @@ python -m beelianalyse.data
 ## Dış kaynak: USDA GRIN-Global Taxonomy
 
 Gıda sınıflandırması için `taxonomy_use` tablosu kullanılır (`data/external/grin/`,
-`python -m beelianalyse.foodplants` ile indirilir). Kaynak: USDA, Agricultural Research
+`python -m beelianalyse.data.foodplants` ile indirilir). Kaynak: USDA, Agricultural Research
 Service, GRIN-Global. https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomysearcheco
 Çıktı: `data/processed/plant_food_class.csv` (tür, kabul edilmiş ad, gıda kullanımları).

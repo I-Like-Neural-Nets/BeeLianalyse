@@ -2,7 +2,8 @@
 
 > **Eski sürüm.** Bu rapor, gıda tanımı farklı olan (GRIN'de bulunmayan türler "diğer" sayılıyordu)
 > daha eski bir çalıştırmaya aittir ve ana ağı Reji Chacko derlemesini içerir; sayıları `results/tables/` altındaki güncel tablolarla
-> örtüşmez. Güncel sonuçlar için ana dizindeki `README.md`'nin "Sonuçlar" bölümüne bakın.
+> örtüşmez, andığı `survival_main.png` ve `degree_main.png` grafikleri de artık yok. Güncel sonuçlar
+> için [`docs/raporlar/`](../) klasöründeki numaralı raporlara bakın.
 
 Çalıştırma: `python -m beelianalyse.pipeline` (1000 rastgele kayıp senaryosu, 2000 permütasyon).
 Tüm sayılar `results/tables/` altındaki CSV dosyalarından gelir; grafikler `results/figures/` altında.
